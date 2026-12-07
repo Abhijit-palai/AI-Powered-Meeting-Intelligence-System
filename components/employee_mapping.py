@@ -160,25 +160,3 @@ def map_employee(owner_name: Optional[str], index: Dict[str, Dict[str, List[dict
         note=f"'{owner_name}' was not found in people.json. Please review.",
     )
 
-
-# ---------------------------------------------------------------------
-# Quick self-test:  python components/employee_mapping.py
-# (run from the project root as: python -m components.employee_mapping)
-# ---------------------------------------------------------------------
-
-if __name__ == "__main__":
-    sample = [
-        {"name": "Sophia Patel", "email": "sophia.patel@company.com", "role": "Backend Engineer"},
-        {"name": "Raj Mehta", "email": "raj.mehta@company.com", "role": "Product Manager"},
-        {"name": "Alex Kim", "email": "alex.kim@company.com", "role": "QA Engineer"},
-        {"name": "Alex Johnson", "email": "alex.j@company.com", "role": "DevOps Engineer"},
-    ]
-    idx = build_index(parse_people(sample))
-
-    for test in ["Sophia", "sophia patel", "Raj", "Alex", "Maria", None, "Unassigned"]:
-        result = map_employee(test, idx)
-        print(f"{str(test):12} -> {result.match_status.value:10} {result.full_name} | {result.email} | {result.role}")
-        if result.note:
-            print(f"{'':12}    note: {result.note}")
-
-    

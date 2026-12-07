@@ -221,30 +221,3 @@ def _parse_explicit_date(text: str, ref: date) -> Optional[date]:
     except ValueError:                            # e.g. 31 Feb
         return None
 
-
-# ---------------------------------------------------------------------
-# Self-test:  python -m components.deadline_resolution
-# ---------------------------------------------------------------------
-
-if __name__ == "__main__":
-    TODAY = date(2026, 12, 5)  # Saturday
-
-    # Example from the assignment (reference 10 Dec 2026)
-    assert resolve("Tomorrow", date(2026, 12, 10)).resolved_date == date(2026, 12, 11)
-
-    tests = [
-        "tomorrow EOD", "Tomorrow", "today", "EOD", "day after tomorrow",
-        "Monday", "by Monday", "Friday", "this Friday", "next Friday",
-        "end of this week", "End of week", "end of next week", "end of month",
-        "in 3 days", "in 2 weeks", "15 Dec", "December 20th", "2026-12-31", "1 Jan",
-        "soon", "ASAP", "next week", "sometime later", "after the audit",
-        None, "",
-    ]
-
-    print(f"Reference date: {TODAY.strftime('%A, %d %B %Y')}\n")
-    print(f"{'Expression':22} {'Resolved date':22} {'Status':13} EOD  Note")
-    print("-" * 100)
-    for expr in tests:
-        r = resolve(expr, TODAY)
-        d = r.resolved_date.strftime("%a %d %b %Y") if r.resolved_date else "-"
-        print(f"{str(expr):22} {d:22} {r.status.value:13} {'yes' if r.is_eod else '-':4} {r.note or ''}")
