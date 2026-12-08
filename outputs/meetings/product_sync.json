@@ -15,24 +15,24 @@
       "Sophia"
     ],
     "main_topics": [
-      "Customer request for CSV export",
+      "Customer demand for CSV export",
       "Implementation approach and timeline",
       "Analytics and usage tracking",
+      "Documentation and rollout communication",
       "Security review and risk management",
-      "Rollout documentation and communication",
       "Rate limiting considerations"
     ],
     "key_points": [
       "Customers and support repeatedly request a CSV export feature.",
-      "The team will build a lightweight CSV export behind a feature flag.",
-      "Backend endpoint will be completed by the 15th; frontend work is trivial once the API exists.",
+      "The team decided to build a lightweight CSV export behind a feature flag.",
+      "A backend endpoint will be completed by the 15th, and the frontend is trivial once the API exists.",
       "Analytics events for export usage will be defined by the end of the week.",
-      "Henry will conduct an initial security review next week before full enablement.",
-      "Export rate limiting is identified as a risk and will be addressed later.",
-      "Emily will create a rollout one‑pager, with support reviewing the messaging.",
-      "A demo of the CSV export feature is scheduled for two weeks from now."
+      "Emily will create a rollout one‑pager for support and sales, with Isabella reviewing the messaging.",
+      "Henry will perform an initial security review next week before the flag is enabled for all users.",
+      "Rate limiting is identified as a potential risk and will be added to the risk list.",
+      "A demo of the CSV export is scheduled for two weeks from now."
     ],
-    "summary": "The team discussed adding a CSV export feature that customers and support have been requesting. They agreed to implement a lightweight version behind a feature flag, with the backend endpoint due by the 15th and frontend work following. Analytics tracking and a security review were assigned, and a rollout document will be prepared for support and sales. A demo is planned for two weeks out, and rate‑limiting is noted as a risk to address."
+    "summary": "The team discussed the strong customer and support demand for a CSV export feature and agreed to implement a lightweight version behind a feature flag. The backend endpoint is slated for completion by the 15th, with frontend work considered straightforward. Analytics tracking, a rollout one‑pager, and a security review were assigned to specific owners, and a demo is planned in two weeks. Potential rate‑limiting concerns were noted as a risk."
   },
   "action_items": [
     {
@@ -57,12 +57,12 @@
       },
       "classification": {
         "priority": "Medium",
-        "urgency": "Low",
-        "explanation": "The rollout one‑pager is useful for support and sales but does not block the CSV export release, and its deadline is 10 days away, beyond the one‑week window for medium urgency.",
+        "urgency": "Medium",
+        "explanation": "The one-pager aids sales and support but does not block the CSV export release, so it is a useful but non‑critical task. The deadline is about a week away (2026-12-18), giving it medium urgency.",
         "needs_review": false
       },
       "timestamp": "04:30",
-      "evidence": "[04:10] James: Can someone own that by next Friday?\n[04:30] Emily: I can, but need confirmation from support.",
+      "evidence": "[04:10] James: Can someone own that by next Friday? [04:30] Emily: I can, but need confirmation from support.",
       "needs_review": false,
       "review_reasons": []
     },
@@ -89,7 +89,7 @@
       "classification": {
         "priority": "Medium",
         "urgency": "Low",
-        "explanation": "The messaging review supports the rollout of the CSV export feature but does not directly impact revenue, security, or block other work, and no deadline was provided, making it a medium‑priority, low‑urgency task.",
+        "explanation": "Reviewing the messaging supports the rollout and customer communication, but it does not block the feature release and no deadline was given.",
         "needs_review": false
       },
       "timestamp": "05:00",
@@ -119,8 +119,8 @@
       },
       "classification": {
         "priority": "Medium",
-        "urgency": "Medium",
-        "explanation": "Defining analytics events is useful for tracking usage of the new CSV export feature but does not block the release or impact revenue, security, or compliance, so it is of medium importance. The deadline is 2026-12-11, about three days from the reference date, which falls into the medium urgency range.",
+        "urgency": "High",
+        "explanation": "Defining analytics events is useful for product insight but not required for the CSV export release, so it is of medium importance. The deadline is end of week (2026-12-11), only two days away, making it a high‑urgency task.",
         "needs_review": false
       },
       "timestamp": "05:30",
@@ -132,7 +132,7 @@
     },
     {
       "meeting_name": "CSV Export Feature Planning",
-      "task": "Define analytics events",
+      "task": "Define export usage analytics events",
       "assignment_status": "tentative",
       "owner_name_in_transcript": "Emma",
       "employee": {
@@ -153,7 +153,7 @@
       "classification": {
         "priority": "Medium",
         "urgency": "Low",
-        "explanation": "Defining analytics events is useful for tracking usage and future decisions but does not block the CSV export release; no specific deadline was provided, so it can be addressed later.",
+        "explanation": "Defining analytics events is useful for product insight but does not block the CSV export release and no deadline was specified, so it is not urgent.",
         "needs_review": false
       },
       "timestamp": "06:00",
@@ -183,8 +183,8 @@
       },
       "classification": {
         "priority": "High",
-        "urgency": "Medium",
-        "explanation": "High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear.",
+        "urgency": "High",
+        "explanation": "The backend endpoint is essential for a customer‑facing CSV export feature that drives revenue and support satisfaction, making it high priority. It is needed before the demo and rollout in two weeks, so it is urgent, but the exact deadline ('the 15th') is vague.",
         "needs_review": true
       },
       "timestamp": "06:30",
@@ -192,12 +192,12 @@
       "needs_review": true,
       "review_reasons": [
         "Deadline: Could not understand this deadline expression. Please review.",
-        "Classification needs review: High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear."
+        "Classification needs review: The backend endpoint is essential for a customer‑facing CSV export feature that drives revenue and support satisfaction, making it high priority. It is needed before the demo and rollout in two weeks, so it is urgent, but the exact deadline ('the 15th') is vague."
       ]
     },
     {
       "meeting_name": "CSV Export Feature Planning",
-      "task": "Conduct initial security review for CSV export feature flag",
+      "task": "Do initial security review pass",
       "assignment_status": "confirmed",
       "owner_name_in_transcript": "Henry",
       "employee": {
@@ -218,7 +218,7 @@
       "classification": {
         "priority": "High",
         "urgency": "Medium",
-        "explanation": "The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date.",
+        "explanation": "The security review is high priority because it addresses security/compliance before the CSV export feature is fully enabled for all users. The deadline is only described as \"next week,\" indicating roughly a week’s timeframe, so urgency is medium, but the vague timing requires review.",
         "needs_review": true
       },
       "timestamp": "08:20",
@@ -226,24 +226,24 @@
       "needs_review": true,
       "review_reasons": [
         "Deadline: Deadline is too vague to convert into a date. Please review.",
-        "Classification needs review: The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date."
+        "Classification needs review: The security review is high priority because it addresses security/compliance before the CSV export feature is fully enabled for all users. The deadline is only described as \"next week,\" indicating roughly a week’s timeframe, so urgency is medium, but the vague timing requires review."
       ]
     }
   ],
   "intelligence": {
     "decisions": [
       {
-        "description": "Ship CSV export behind a feature flag.",
-        "timestamp": "03:15",
-        "evidence": "James: Decision: ship CSV export behind a feature flag."
-      },
-      {
         "description": "Track export usage with analytics events.",
         "timestamp": "02:50",
         "evidence": "Emma: Yes, we should track export usage."
       },
       {
-        "description": "Define analytics events by end of week.",
+        "description": "Ship CSV export behind a feature flag.",
+        "timestamp": "03:15",
+        "evidence": "James: Decision: ship CSV export behind a feature flag."
+      },
+      {
+        "description": "Analytics events should be defined by end of week.",
         "timestamp": "05:30",
         "evidence": "Daniel: Analytics events should be defined by end of week."
       },
@@ -258,58 +258,48 @@
         "evidence": "Henry: I’ll do an initial pass next week."
       },
       {
-        "description": "Add rate limiting as a risk.",
-        "timestamp": "09:40",
-        "evidence": "James: Add as risk for now."
-      },
-      {
-        "description": "Demo scheduled for two weeks from now.",
+        "description": "Demo of the CSV export feature is scheduled for two weeks from now.",
         "timestamp": "10:10",
         "evidence": "James: Demo planned in two weeks."
       }
     ],
     "risks": [
       {
-        "description": "Security review needed before enabling feature flag for all users.",
+        "description": "Security review is required before enabling the feature flag for all users.",
         "timestamp": "07:00",
         "evidence": "Henry: Security review needed before enabling flag for all users."
       },
       {
         "description": "Potential need for export rate limiting.",
-        "timestamp": "09:10",
-        "evidence": "Sophia: Rate limiting might be needed."
+        "timestamp": "09:40",
+        "evidence": "James: Add as risk for now."
       }
     ],
     "dependencies": [
       {
-        "description": "Frontend work depends on backend API endpoint.",
+        "description": "Frontend implementation depends on the backend API endpoint being available.",
         "timestamp": "02:00",
         "evidence": "William: Frontend is trivial once API exists."
       },
       {
-        "description": "Defining analytics events depends on knowing backend fields.",
+        "description": "Defining analytics events depends on knowing the backend fields.",
         "timestamp": "06:00",
         "evidence": "Emma: I can define events if backend fields are known."
       },
       {
-        "description": "Rollout one-pager depends on confirmation from support.",
-        "timestamp": "04:30",
-        "evidence": "Emily: I can, but need confirmation from support."
-      },
-      {
-        "description": "Messaging review depends on draft being ready.",
-        "timestamp": "05:00",
-        "evidence": "Isabella: I’ll review messaging once draft is ready."
+        "description": "Enabling the feature flag for all users depends on completing the security review.",
+        "timestamp": "07:00",
+        "evidence": "Henry: Security review needed before enabling flag for all users."
       }
     ],
     "open_questions": [
       {
-        "description": "Who will own the rollout one-pager by next Friday?",
+        "description": "Who will own the rollout one‑pager by next Friday?",
         "timestamp": "04:10",
         "evidence": "James: Can someone own that by next Friday?"
       },
       {
-        "description": "Whether export limits are required.",
+        "description": "Do we need export limits / rate limiting for the CSV export?",
         "timestamp": "08:50",
         "evidence": "William: Do we need export limits?"
       }

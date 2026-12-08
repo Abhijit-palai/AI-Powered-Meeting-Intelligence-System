@@ -1,8 +1,8 @@
 {
-  "reference_date": "2026-12-08",
-  "generated_at": "2026-12-08T10:30:57",
+  "reference_date": "2026-12-09",
+  "generated_at": "2026-12-08T11:43:22",
   "total_meetings": 3,
-  "total_action_items": 18,
+  "total_action_items": 17,
   "items_needing_review": 8,
   "meetings": [
     {
@@ -25,13 +25,13 @@
           "Circuit breaker policy"
         ],
         "key_points": [
-          "A retry storm after a partial timeout overloaded the database connection pool.",
+          "The incident was caused by a retry storm after a partial timeout, which exhausted the DB connection pool.",
           "The logging service crashed under load, resulting in missing logs and no alerts.",
-          "Action items include fixing the retry policy, adding alerts for missing logs, and keeping the circuit breaker enabled permanently.",
-          "Security risks of the retry logic will be reviewed in a future sprint.",
-          "Load‑testing of payment workers is still lacking and will be added to the backlog."
+          "The team will update the retry and backoff configuration and add alerts for missing logs.",
+          "A permanent circuit breaker will be kept enabled, and security risks of retry abuse will be reviewed later.",
+          "Load testing of payment workers is lacking and will be added to the backlog, along with post‑incident metrics and vendor credit follow‑up."
         ],
-        "summary": "The team reviewed yesterday’s payment failures and identified a retry storm after a partial timeout that exhausted the database connection pool. Logging services also failed under the load, causing missing logs and a lack of alerts. The group agreed to revise the retry and backoff configuration, add alerts for missing logs, and keep the circuit breaker permanently enabled. Security risks of the retry logic will be examined in a future sprint, and load‑testing of payment workers will be added to the backlog. James will handle contacting the payment vendor for outage credits."
+        "summary": "James led a post‑incident review of yesterday’s payment failures. The team identified a retry storm that overloaded the database connection pool and caused the logging service to crash, leaving gaps in log data. They agreed to revise the retry/backoff settings, add alerts for missing logs, keep the circuit breaker enabled, and address security concerns in a future sprint. Additional actions include adding load‑testing for payment workers, capturing post‑incident metrics, and handling vendor credit outreach. The meeting wrapped up with items placed on the backlog."
       },
       "action_items": [
         {
@@ -56,15 +56,16 @@
           },
           "classification": {
             "priority": "High",
-            "urgency": "High",
-            "explanation": "Fixing the retry policy prevents payment failures that impact revenue and can block other services, making it high priority; the team expects the fix by tomorrow EOD, indicating high urgency.",
-            "needs_review": false
+            "urgency": "Medium",
+            "explanation": "Fixing the retry policy prevents repeat payment failures that affect revenue and customers, making it high priority. No explicit deadline was given, so the exact urgency is unclear.",
+            "needs_review": true
           },
           "timestamp": "03:40",
           "evidence": "[03:40] James: Action items—fix retry policy and add log alerts.",
           "needs_review": true,
           "review_reasons": [
-            "No owner identified for this task."
+            "No owner identified for this task.",
+            "Classification needs review: Fixing the retry policy prevents repeat payment failures that affect revenue and customers, making it high priority. No explicit deadline was given, so the exact urgency is unclear."
           ]
         },
         {
@@ -88,9 +89,9 @@
             "note": "No deadline was mentioned."
           },
           "classification": {
-            "priority": "High",
+            "priority": "Medium",
             "urgency": "Low",
-            "explanation": "Adding log alerts is critical to restore visibility into payment failures, preventing revenue impact and improving incident response, but no deadline was provided, so it is not urgent.",
+            "explanation": "Log alerts improve observability and help prevent future incidents, but they do not affect revenue, security, or block other work, and no deadline was provided.",
             "needs_review": false
           },
           "timestamp": "03:40",
@@ -115,7 +116,7 @@
           },
           "deadline": {
             "original_expression": "tomorrow EOD",
-            "resolved_date": "2026-12-09",
+            "resolved_date": "2026-12-10",
             "status": "resolved",
             "is_eod": true,
             "note": null
@@ -123,7 +124,7 @@
           "classification": {
             "priority": "High",
             "urgency": "High",
-            "explanation": "Fixing the retry and backoff configuration prevents the retry storm that caused payment failures, directly impacting revenue and customers, and the deadline is tomorrow, requiring prompt action.",
+            "explanation": "Fixing the retry and backoff settings prevents repeat payment failures that impact revenue and customers, making it high priority; the owner committed to deliver by tomorrow, so it is high urgency.",
             "needs_review": false
           },
           "timestamp": "04:10",
@@ -154,7 +155,7 @@
           "classification": {
             "priority": "Medium",
             "urgency": "Medium",
-            "explanation": "Adding alerts for missing logs improves monitoring and incident detection, which is important for reliability but not directly revenue‑critical; the deadline is in six days, i.e., within a week, so urgency is medium.",
+            "explanation": "Adding alerts improves incident visibility and prevents future blind spots, but it does not directly impact revenue, customers, or security, making it a useful but not critical task. The deadline is in five days, which falls within the one‑week window, so the urgency is medium.",
             "needs_review": false
           },
           "timestamp": "04:40",
@@ -185,15 +186,13 @@
           "classification": {
             "priority": "High",
             "urgency": "Low",
-            "explanation": "Contacting the vendor for outage credits impacts revenue, making it high priority, but no deadline or time‑sensitive claim window was mentioned, so urgency is low.",
-            "needs_review": true
+            "explanation": "Contacting the vendor for outage credits affects revenue and customer compensation, making it high priority, but no deadline or dependent work was mentioned, so it is low urgency.",
+            "needs_review": false
           },
           "timestamp": "06:00",
           "evidence": "[06:00] James: Okay, I’ll take it, but remind me if I forget.",
-          "needs_review": true,
-          "review_reasons": [
-            "Classification needs review: Contacting the vendor for outage credits impacts revenue, making it high priority, but no deadline or time‑sensitive claim window was mentioned, so urgency is low."
-          ]
+          "needs_review": false,
+          "review_reasons": []
         }
       ],
       "intelligence": {
@@ -209,7 +208,7 @@
             "evidence": "Decision: keep circuit breaker enabled permanently."
           },
           {
-            "description": "Add post‑incident metrics to the backlog.",
+            "description": "Add post‑incident metrics to the backlog for reporting.",
             "timestamp": "08:25",
             "evidence": "Yes, but let’s add to backlog."
           }
@@ -247,24 +246,24 @@
           "Sophia"
         ],
         "main_topics": [
-          "Customer request for CSV export",
+          "Customer demand for CSV export",
           "Implementation approach and timeline",
           "Analytics and usage tracking",
+          "Documentation and rollout communication",
           "Security review and risk management",
-          "Rollout documentation and communication",
           "Rate limiting considerations"
         ],
         "key_points": [
           "Customers and support repeatedly request a CSV export feature.",
-          "The team will build a lightweight CSV export behind a feature flag.",
-          "Backend endpoint will be completed by the 15th; frontend work is trivial once the API exists.",
+          "The team decided to build a lightweight CSV export behind a feature flag.",
+          "A backend endpoint will be completed by the 15th, and the frontend is trivial once the API exists.",
           "Analytics events for export usage will be defined by the end of the week.",
-          "Henry will conduct an initial security review next week before full enablement.",
-          "Export rate limiting is identified as a risk and will be addressed later.",
-          "Emily will create a rollout one‑pager, with support reviewing the messaging.",
-          "A demo of the CSV export feature is scheduled for two weeks from now."
+          "Emily will create a rollout one‑pager for support and sales, with Isabella reviewing the messaging.",
+          "Henry will perform an initial security review next week before the flag is enabled for all users.",
+          "Rate limiting is identified as a potential risk and will be added to the risk list.",
+          "A demo of the CSV export is scheduled for two weeks from now."
         ],
-        "summary": "The team discussed adding a CSV export feature that customers and support have been requesting. They agreed to implement a lightweight version behind a feature flag, with the backend endpoint due by the 15th and frontend work following. Analytics tracking and a security review were assigned, and a rollout document will be prepared for support and sales. A demo is planned for two weeks out, and rate‑limiting is noted as a risk to address."
+        "summary": "The team discussed the strong customer and support demand for a CSV export feature and agreed to implement a lightweight version behind a feature flag. The backend endpoint is slated for completion by the 15th, with frontend work considered straightforward. Analytics tracking, a rollout one‑pager, and a security review were assigned to specific owners, and a demo is planned in two weeks. Potential rate‑limiting concerns were noted as a risk."
       },
       "action_items": [
         {
@@ -289,12 +288,12 @@
           },
           "classification": {
             "priority": "Medium",
-            "urgency": "Low",
-            "explanation": "The rollout one‑pager is useful for support and sales but does not block the CSV export release, and its deadline is 10 days away, beyond the one‑week window for medium urgency.",
+            "urgency": "Medium",
+            "explanation": "The one-pager aids sales and support but does not block the CSV export release, so it is a useful but non‑critical task. The deadline is about a week away (2026-12-18), giving it medium urgency.",
             "needs_review": false
           },
           "timestamp": "04:30",
-          "evidence": "[04:10] James: Can someone own that by next Friday?\n[04:30] Emily: I can, but need confirmation from support.",
+          "evidence": "[04:10] James: Can someone own that by next Friday? [04:30] Emily: I can, but need confirmation from support.",
           "needs_review": false,
           "review_reasons": []
         },
@@ -321,7 +320,7 @@
           "classification": {
             "priority": "Medium",
             "urgency": "Low",
-            "explanation": "The messaging review supports the rollout of the CSV export feature but does not directly impact revenue, security, or block other work, and no deadline was provided, making it a medium‑priority, low‑urgency task.",
+            "explanation": "Reviewing the messaging supports the rollout and customer communication, but it does not block the feature release and no deadline was given.",
             "needs_review": false
           },
           "timestamp": "05:00",
@@ -351,8 +350,8 @@
           },
           "classification": {
             "priority": "Medium",
-            "urgency": "Medium",
-            "explanation": "Defining analytics events is useful for tracking usage of the new CSV export feature but does not block the release or impact revenue, security, or compliance, so it is of medium importance. The deadline is 2026-12-11, about three days from the reference date, which falls into the medium urgency range.",
+            "urgency": "High",
+            "explanation": "Defining analytics events is useful for product insight but not required for the CSV export release, so it is of medium importance. The deadline is end of week (2026-12-11), only two days away, making it a high‑urgency task.",
             "needs_review": false
           },
           "timestamp": "05:30",
@@ -364,7 +363,7 @@
         },
         {
           "meeting_name": "CSV Export Feature Planning",
-          "task": "Define analytics events",
+          "task": "Define export usage analytics events",
           "assignment_status": "tentative",
           "owner_name_in_transcript": "Emma",
           "employee": {
@@ -385,7 +384,7 @@
           "classification": {
             "priority": "Medium",
             "urgency": "Low",
-            "explanation": "Defining analytics events is useful for tracking usage and future decisions but does not block the CSV export release; no specific deadline was provided, so it can be addressed later.",
+            "explanation": "Defining analytics events is useful for product insight but does not block the CSV export release and no deadline was specified, so it is not urgent.",
             "needs_review": false
           },
           "timestamp": "06:00",
@@ -415,8 +414,8 @@
           },
           "classification": {
             "priority": "High",
-            "urgency": "Medium",
-            "explanation": "High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear.",
+            "urgency": "High",
+            "explanation": "The backend endpoint is essential for a customer‑facing CSV export feature that drives revenue and support satisfaction, making it high priority. It is needed before the demo and rollout in two weeks, so it is urgent, but the exact deadline ('the 15th') is vague.",
             "needs_review": true
           },
           "timestamp": "06:30",
@@ -424,12 +423,12 @@
           "needs_review": true,
           "review_reasons": [
             "Deadline: Could not understand this deadline expression. Please review.",
-            "Classification needs review: High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear."
+            "Classification needs review: The backend endpoint is essential for a customer‑facing CSV export feature that drives revenue and support satisfaction, making it high priority. It is needed before the demo and rollout in two weeks, so it is urgent, but the exact deadline ('the 15th') is vague."
           ]
         },
         {
           "meeting_name": "CSV Export Feature Planning",
-          "task": "Conduct initial security review for CSV export feature flag",
+          "task": "Do initial security review pass",
           "assignment_status": "confirmed",
           "owner_name_in_transcript": "Henry",
           "employee": {
@@ -450,7 +449,7 @@
           "classification": {
             "priority": "High",
             "urgency": "Medium",
-            "explanation": "The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date.",
+            "explanation": "The security review is high priority because it addresses security/compliance before the CSV export feature is fully enabled for all users. The deadline is only described as \"next week,\" indicating roughly a week’s timeframe, so urgency is medium, but the vague timing requires review.",
             "needs_review": true
           },
           "timestamp": "08:20",
@@ -458,24 +457,24 @@
           "needs_review": true,
           "review_reasons": [
             "Deadline: Deadline is too vague to convert into a date. Please review.",
-            "Classification needs review: The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date."
+            "Classification needs review: The security review is high priority because it addresses security/compliance before the CSV export feature is fully enabled for all users. The deadline is only described as \"next week,\" indicating roughly a week’s timeframe, so urgency is medium, but the vague timing requires review."
           ]
         }
       ],
       "intelligence": {
         "decisions": [
           {
-            "description": "Ship CSV export behind a feature flag.",
-            "timestamp": "03:15",
-            "evidence": "James: Decision: ship CSV export behind a feature flag."
-          },
-          {
             "description": "Track export usage with analytics events.",
             "timestamp": "02:50",
             "evidence": "Emma: Yes, we should track export usage."
           },
           {
-            "description": "Define analytics events by end of week.",
+            "description": "Ship CSV export behind a feature flag.",
+            "timestamp": "03:15",
+            "evidence": "James: Decision: ship CSV export behind a feature flag."
+          },
+          {
+            "description": "Analytics events should be defined by end of week.",
             "timestamp": "05:30",
             "evidence": "Daniel: Analytics events should be defined by end of week."
           },
@@ -490,58 +489,48 @@
             "evidence": "Henry: I’ll do an initial pass next week."
           },
           {
-            "description": "Add rate limiting as a risk.",
-            "timestamp": "09:40",
-            "evidence": "James: Add as risk for now."
-          },
-          {
-            "description": "Demo scheduled for two weeks from now.",
+            "description": "Demo of the CSV export feature is scheduled for two weeks from now.",
             "timestamp": "10:10",
             "evidence": "James: Demo planned in two weeks."
           }
         ],
         "risks": [
           {
-            "description": "Security review needed before enabling feature flag for all users.",
+            "description": "Security review is required before enabling the feature flag for all users.",
             "timestamp": "07:00",
             "evidence": "Henry: Security review needed before enabling flag for all users."
           },
           {
             "description": "Potential need for export rate limiting.",
-            "timestamp": "09:10",
-            "evidence": "Sophia: Rate limiting might be needed."
+            "timestamp": "09:40",
+            "evidence": "James: Add as risk for now."
           }
         ],
         "dependencies": [
           {
-            "description": "Frontend work depends on backend API endpoint.",
+            "description": "Frontend implementation depends on the backend API endpoint being available.",
             "timestamp": "02:00",
             "evidence": "William: Frontend is trivial once API exists."
           },
           {
-            "description": "Defining analytics events depends on knowing backend fields.",
+            "description": "Defining analytics events depends on knowing the backend fields.",
             "timestamp": "06:00",
             "evidence": "Emma: I can define events if backend fields are known."
           },
           {
-            "description": "Rollout one-pager depends on confirmation from support.",
-            "timestamp": "04:30",
-            "evidence": "Emily: I can, but need confirmation from support."
-          },
-          {
-            "description": "Messaging review depends on draft being ready.",
-            "timestamp": "05:00",
-            "evidence": "Isabella: I’ll review messaging once draft is ready."
+            "description": "Enabling the feature flag for all users depends on completing the security review.",
+            "timestamp": "07:00",
+            "evidence": "Henry: Security review needed before enabling flag for all users."
           }
         ],
         "open_questions": [
           {
-            "description": "Who will own the rollout one-pager by next Friday?",
+            "description": "Who will own the rollout one‑pager by next Friday?",
             "timestamp": "04:10",
             "evidence": "James: Can someone own that by next Friday?"
           },
           {
-            "description": "Whether export limits are required.",
+            "description": "Do we need export limits / rate limiting for the CSV export?",
             "timestamp": "08:50",
             "evidence": "William: Do we need export limits?"
           }
@@ -564,22 +553,24 @@
           "Isabella"
         ],
         "main_topics": [
-          "Signup copy and copy delivery",
-          "Backend API mapping and rate limits",
-          "Legacy signup flow removal",
-          "Analytics event definitions",
-          "Legal consent wording",
-          "Support FAQ preparation"
+          "Signup copy and design clarification",
+          "Backend API mapping and feature flag implementation",
+          "Removal of legacy signup flow",
+          "Analytics event definition updates",
+          "Legal consent wording and support FAQ preparation"
         ],
         "key_points": [
-          "The sprint will focus on onboarding improvements, including removing the legacy signup flow.",
-          "Emily will deliver the first draft of signup copy by Friday.",
-          "Oliver will complete backend API mapping and feature flag work by next Tuesday, noting potential rate limit impacts.",
-          "Daniel will add regression tests for the signup flow once the backend is ready, requiring mock updates.",
-          "Emma will define updated analytics events, pending product confirmation.",
-          "James will seek legal approval for consent wording from Charlotte and arrange a FAQ draft with support."
+          "The sprint focuses on improving onboarding, with a realistic scope due to a tight timeline.",
+          "Emily will deliver a first draft of the signup screen copy by Friday to unblock frontend work.",
+          "Oliver will map the new API response and add a feature flag, targeting completion by next Tuesday.",
+          "Daniel will add regression tests for the signup flow once the backend is ready, requiring updated mocks.",
+          "The team decided to remove the legacy signup flow in this sprint, which may increase load on the new endpoint.",
+          "Potential API rate‑limit impacts on analytics events were noted, and Emma will define updated events pending product confirmation.",
+          "James will seek legal approval for consent wording from Charlotte.",
+          "Support will need a short FAQ before release; Emily can help draft it after the copy is finalized.",
+          "Michael warned that many dependencies could delay the demo, which is scheduled for next Wednesday."
         ],
-        "summary": "The team kicked off sprint planning aimed at improving the onboarding experience, deciding to remove the legacy signup flow this sprint. Emily will provide draft copy for the signup screen by Friday, enabling frontend work and a support FAQ draft later. Oliver will finish backend API mapping and feature flag implementation by next Tuesday, with Daniel adding regression tests afterward. Emma will handle analytics event definitions, while James will obtain legal consent wording approval and coordinate the FAQ. The target demo is set for next Wednesday, and the team will monitor risks due to multiple dependencies."
+        "summary": "The sprint planning meeting set onboarding improvements as the primary goal and emphasized a realistic scope. Key deliverables include finalizing signup copy by Friday, completing backend API mapping by next Tuesday, and removing the legacy signup flow. Analytics event definitions, legal consent wording, and a support FAQ were identified as additional tasks, with responsibilities tentatively assigned. Risks from multiple dependencies were highlighted, and the target demo is slated for next Wednesday."
       },
       "action_items": [
         {
@@ -605,17 +596,17 @@
           "classification": {
             "priority": "High",
             "urgency": "High",
-            "explanation": "The draft copy is essential for the new signup screen, directly impacting the onboarding experience and revenue, and other frontend and FAQ work depend on it with a deadline in three days.",
+            "explanation": "The signup copy is required for the onboarding screen and is a prerequisite for frontend changes and the upcoming demo, so it blocks other work and impacts customer conversion. The deadline is this Friday, only two days away, giving it high urgency.",
             "needs_review": false
           },
           "timestamp": "02:15",
-          "evidence": "[02:15] Emily: I can deliver first draft copy by Friday.",
+          "evidence": "Emily: I can deliver first draft copy by Friday.",
           "needs_review": false,
           "review_reasons": []
         },
         {
           "meeting_name": "Sprint Planning for Onboarding Improvements",
-          "task": "Finish backend work for mapping new API response and feature flag",
+          "task": "Finish backend work mapping new API response and feature flag",
           "assignment_status": "tentative",
           "owner_name_in_transcript": "Oliver",
           "employee": {
@@ -635,12 +626,12 @@
           },
           "classification": {
             "priority": "High",
-            "urgency": "High",
-            "explanation": "The backend work is essential for removing the legacy signup flow, directly affecting onboarding experience and revenue, making it high priority. It is needed by next Tuesday and downstream tasks (regression tests, demo preparation) depend on it, so it is high urgency.",
+            "urgency": "Medium",
+            "explanation": "The backend mapping is a critical dependency for the new onboarding flow and removal of the legacy flow, affecting customer experience and downstream work. The deadline is 2026-12-15, about a week away, so it falls into the Medium urgency range.",
             "needs_review": false
           },
           "timestamp": "03:45",
-          "evidence": "[03:45] Oliver: I should finish by next Tuesday.",
+          "evidence": "Oliver: I should finish by next Tuesday.",
           "needs_review": false,
           "review_reasons": []
         },
@@ -666,14 +657,16 @@
           },
           "classification": {
             "priority": "High",
-            "urgency": "High",
-            "explanation": "Regression tests are critical to validate the new signup flow before the upcoming demo, preventing release issues and blocking other work. They need to be completed soon after the backend is ready, within the next few days.",
-            "needs_review": false
+            "urgency": "Low",
+            "explanation": "Adding regression tests is important to verify the new signup flow before release, making it high priority. No specific deadline was mentioned, so urgency cannot be determined confidently.",
+            "needs_review": true
           },
           "timestamp": "04:10",
-          "evidence": "[04:10] Daniel: Once backend is ready, I’ll add regression tests for signup.",
-          "needs_review": false,
-          "review_reasons": []
+          "evidence": "Daniel: Once backend is ready, I’ll add regression tests for signup.",
+          "needs_review": true,
+          "review_reasons": [
+            "Classification needs review: Adding regression tests is important to verify the new signup flow before release, making it high priority. No specific deadline was mentioned, so urgency cannot be determined confidently."
+          ]
         },
         {
           "meeting_name": "Sprint Planning for Onboarding Improvements",
@@ -690,7 +683,7 @@
           },
           "deadline": {
             "original_expression": "today",
-            "resolved_date": "2026-12-08",
+            "resolved_date": "2026-12-09",
             "status": "resolved",
             "is_eod": false,
             "note": null
@@ -698,79 +691,13 @@
           "classification": {
             "priority": "High",
             "urgency": "Critical",
-            "explanation": "The task secures legal consent wording approval, a compliance requirement that blocks the onboarding release, and the deadline is set for today, making it immediately urgent.",
+            "explanation": "The task secures legal consent wording needed for onboarding compliance and the release schedule, making it high importance, and the deadline is today, so it is critical urgency.",
             "needs_review": false
           },
           "timestamp": "08:30",
-          "evidence": "[08:30] James: I’ll reach out to Charlotte today.",
+          "evidence": "James: I’ll reach out to Charlotte today.",
           "needs_review": false,
           "review_reasons": []
-        },
-        {
-          "meeting_name": "Sprint Planning for Onboarding Improvements",
-          "task": "Obtain legal approval for consent wording",
-          "assignment_status": "unassigned",
-          "owner_name_in_transcript": null,
-          "employee": {
-            "match_status": "no_owner",
-            "full_name": null,
-            "email": null,
-            "role": null,
-            "needs_review": true,
-            "note": "No owner identified for this task."
-          },
-          "deadline": {
-            "original_expression": null,
-            "resolved_date": null,
-            "status": "unspecified",
-            "is_eod": false,
-            "note": "No deadline was mentioned."
-          },
-          "classification": {
-            "priority": "High",
-            "urgency": "Medium",
-            "explanation": "Legal consent wording is a compliance requirement that could block the onboarding release, making it high priority. No specific deadline was given, but the demo is next Wednesday, so it needs to be completed within about a week.",
-            "needs_review": false
-          },
-          "timestamp": "08:10",
-          "evidence": "[08:10] Emily: We also need legal approval for consent wording.",
-          "needs_review": true,
-          "review_reasons": [
-            "No owner identified for this task."
-          ]
-        },
-        {
-          "meeting_name": "Sprint Planning for Onboarding Improvements",
-          "task": "Define updated analytics event definitions",
-          "assignment_status": "tentative",
-          "owner_name_in_transcript": "Emma",
-          "employee": {
-            "match_status": "matched",
-            "full_name": "Emma Davis",
-            "email": "emma.davis@example.com",
-            "role": "Data Analyst",
-            "needs_review": false,
-            "note": null
-          },
-          "deadline": {
-            "original_expression": null,
-            "resolved_date": null,
-            "status": "unspecified",
-            "is_eod": false,
-            "note": "No deadline was mentioned."
-          },
-          "classification": {
-            "priority": "Medium",
-            "urgency": "Medium",
-            "explanation": "Defining analytics events supports the upcoming demo and depends on backend changes, but it does not directly affect revenue or security. No explicit deadline was provided, so the timing is estimated based on the demo next week.",
-            "needs_review": true
-          },
-          "timestamp": "07:45",
-          "evidence": "[07:20] Emma: I can define events, but need confirmation from product.\n[07:45] James: Okay, let’s tentatively assign Emma.",
-          "needs_review": true,
-          "review_reasons": [
-            "Classification needs review: Defining analytics events supports the upcoming demo and depends on backend changes, but it does not directly affect revenue or security. No explicit deadline was provided, so the timing is estimated based on the demo next week."
-          ]
         },
         {
           "meeting_name": "Sprint Planning for Onboarding Improvements",
@@ -795,13 +722,48 @@
           "classification": {
             "priority": "Medium",
             "urgency": "Medium",
-            "explanation": "The FAQ is needed to support the new onboarding flow before the demo next Wednesday, making it moderately important but not revenue- or security-critical. The implied deadline is within about a week, so it has medium urgency.",
+            "explanation": "The FAQ aids the upcoming release and support readiness, but it does not directly impact revenue or compliance, making it moderately important. No specific deadline was given, though it is tied to the release timeline, so it is reasonably urgent (within about a week).",
             "needs_review": false
           },
           "timestamp": "09:35",
           "evidence": "[09:35] Emily: I can help, but only after copy is finalized.",
-          "needs_review": false,
-          "review_reasons": []
+          "needs_review": true,
+          "review_reasons": [
+            "Evidence did not match the transcript word for word; replaced with the actual transcript line at this timestamp."
+          ]
+        },
+        {
+          "meeting_name": "Sprint Planning for Onboarding Improvements",
+          "task": "Define updated event definitions for analytics changes",
+          "assignment_status": "tentative",
+          "owner_name_in_transcript": "Emma",
+          "employee": {
+            "match_status": "matched",
+            "full_name": "Emma Davis",
+            "email": "emma.davis@example.com",
+            "role": "Data Analyst",
+            "needs_review": false,
+            "note": null
+          },
+          "deadline": {
+            "original_expression": null,
+            "resolved_date": null,
+            "status": "unspecified",
+            "is_eod": false,
+            "note": "No deadline was mentioned."
+          },
+          "classification": {
+            "priority": "High",
+            "urgency": "Medium",
+            "explanation": "The analytics event definitions are needed to support the new onboarding flow and are a dependency for the upcoming demo, making them important for product success. No explicit deadline was given, but the demo next Wednesday creates a near‑term time pressure.",
+            "needs_review": false
+          },
+          "timestamp": "07:45",
+          "evidence": "[07:45] James: Okay, let’s tentatively assign Emma.",
+          "needs_review": true,
+          "review_reasons": [
+            "Evidence did not match the transcript word for word; replaced with the actual transcript line at this timestamp."
+          ]
         }
       ],
       "intelligence": {
@@ -809,78 +771,73 @@
           {
             "description": "Remove the legacy signup flow this sprint.",
             "timestamp": "05:00",
-            "evidence": "Decision: we will remove the legacy signup flow this sprint."
+            "evidence": "James: Decision: we will remove the legacy signup flow this sprint."
           },
           {
             "description": "Tentatively assign Emma to own analytics updates.",
             "timestamp": "07:45",
-            "evidence": "Okay, let’s tentatively assign Emma."
+            "evidence": "James: Okay, let’s tentatively assign Emma."
           }
         ],
         "risks": [
           {
             "description": "Increased load on the new endpoint.",
             "timestamp": "05:40",
-            "evidence": "That might increase load on the new endpoint."
+            "evidence": "Sophia: That might increase load on the new endpoint."
           },
           {
             "description": "API rate limits could affect analytics events.",
             "timestamp": "06:05",
-            "evidence": "API rate limits could affect analytics events."
+            "evidence": "Oliver: Yes, API rate limits could affect analytics events."
           },
           {
-            "description": "Too many dependencies might delay the demo.",
+            "description": "Too many dependencies might delay demo.",
             "timestamp": "10:10",
-            "evidence": "Risk: too many dependencies might delay demo."
+            "evidence": "Michael: Risk: too many dependencies might delay demo."
           }
         ],
         "dependencies": [
           {
-            "description": "Frontend changes depend on copy being finalized early.",
-            "timestamp": "01:45",
-            "evidence": "Frontend changes are simple if copy is finalized early."
-          },
-          {
-            "description": "Regression tests depend on backend being ready.",
+            "description": "Regression tests for signup depend on backend being ready.",
             "timestamp": "04:10",
-            "evidence": "Once backend is ready, I’ll add regression tests for signup."
+            "evidence": "Daniel: Once backend is ready, I’ll add regression tests for signup."
           },
           {
             "description": "Mock updates depend on Oliver.",
             "timestamp": "04:35",
-            "evidence": "Might need mock updates from Oliver."
+            "evidence": "Daniel: Might need mock updates from Oliver."
           },
           {
-            "description": "Emma's event definitions depend on analytics changes.",
+            "description": "Updated event definitions depend on analytics changes.",
             "timestamp": "06:30",
-            "evidence": "If analytics changes, I’ll need updated event definitions."
+            "evidence": "Emma: If analytics changes, I’ll need updated event definitions."
           },
           {
-            "description": "Emma's event definitions depend on product confirmation.",
+            "description": "Emma defining events depends on product confirmation.",
             "timestamp": "07:20",
-            "evidence": "I can define events, but need confirmation from product."
+            "evidence": "Emma: I can define events, but need confirmation from product."
           },
           {
-            "description": "Legal approval for consent wording depends on legal team.",
+            "description": "Consent wording depends on legal approval.",
             "timestamp": "08:10",
-            "evidence": "We also need legal approval for consent wording."
+            "evidence": "Emily: We also need legal approval for consent wording."
           },
           {
-            "description": "Support needs a short FAQ before release.",
-            "timestamp": "09:00",
-            "evidence": "Support will need a short FAQ before release."
-          },
-          {
-            "description": "Emily's help with FAQ depends on copy being finalized.",
+            "description": "FAQ draft depends on copy being finalized.",
             "timestamp": "09:35",
-            "evidence": "I can help, but only after copy is finalized."
+            "evidence": "Emily: I can help, but only after copy is finalized."
+          },
+          {
+            "description": "Release depends on short FAQ being drafted.",
+            "timestamp": "09:00",
+            "evidence": "Isabella: Support will need a short FAQ before release."
           }
         ],
         "open_questions": [
           {
             "description": "Who can draft the FAQ?",
             "timestamp": "09:20",
-            "evidence": "Good point—who can draft that?"
+            "evidence": "James: Good point—who can draft that?"
           }
         ]
       }
