@@ -1,0 +1,337 @@
+{
+  "source_file": "sprint_planning.txt",
+  "summary": {
+    "meeting_name": "Sprint Planning for Onboarding Improvements",
+    "participants": [
+      "James",
+      "Michael",
+      "Emily",
+      "William",
+      "Oliver",
+      "Daniel",
+      "Sophia",
+      "Emma",
+      "Isabella"
+    ],
+    "main_topics": [
+      "Signup copy and copy delivery",
+      "Backend API mapping and rate limits",
+      "Legacy signup flow removal",
+      "Analytics event definitions",
+      "Legal consent wording",
+      "Support FAQ preparation"
+    ],
+    "key_points": [
+      "The sprint will focus on onboarding improvements, including removing the legacy signup flow.",
+      "Emily will deliver the first draft of signup copy by Friday.",
+      "Oliver will complete backend API mapping and feature flag work by next Tuesday, noting potential rate limit impacts.",
+      "Daniel will add regression tests for the signup flow once the backend is ready, requiring mock updates.",
+      "Emma will define updated analytics events, pending product confirmation.",
+      "James will seek legal approval for consent wording from Charlotte and arrange a FAQ draft with support."
+    ],
+    "summary": "The team kicked off sprint planning aimed at improving the onboarding experience, deciding to remove the legacy signup flow this sprint. Emily will provide draft copy for the signup screen by Friday, enabling frontend work and a support FAQ draft later. Oliver will finish backend API mapping and feature flag implementation by next Tuesday, with Daniel adding regression tests afterward. Emma will handle analytics event definitions, while James will obtain legal consent wording approval and coordinate the FAQ. The target demo is set for next Wednesday, and the team will monitor risks due to multiple dependencies."
+  },
+  "action_items": [
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Deliver first draft copy",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "Emily",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Emily Carter",
+        "email": "emily.carter@example.com",
+        "role": "Product Designer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "Friday",
+        "resolved_date": "2026-12-11",
+        "status": "resolved",
+        "is_eod": false,
+        "note": null
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "High",
+        "explanation": "The draft copy is essential for the new signup screen, directly impacting the onboarding experience and revenue, and other frontend and FAQ work depend on it with a deadline in three days.",
+        "needs_review": false
+      },
+      "timestamp": "02:15",
+      "evidence": "[02:15] Emily: I can deliver first draft copy by Friday.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Finish backend work for mapping new API response and feature flag",
+      "assignment_status": "tentative",
+      "owner_name_in_transcript": "Oliver",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Oliver Smith",
+        "email": "oliver.smith@example.com",
+        "role": "Backend Engineer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "next Tuesday",
+        "resolved_date": "2026-12-15",
+        "status": "resolved",
+        "is_eod": false,
+        "note": "'next tuesday' interpreted as tuesday of next work week."
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "High",
+        "explanation": "The backend work is essential for removing the legacy signup flow, directly affecting onboarding experience and revenue, making it high priority. It is needed by next Tuesday and downstream tasks (regression tests, demo preparation) depend on it, so it is high urgency.",
+        "needs_review": false
+      },
+      "timestamp": "03:45",
+      "evidence": "[03:45] Oliver: I should finish by next Tuesday.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Add regression tests for signup",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "Daniel",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Daniel Brown",
+        "email": "daniel.brown@example.com",
+        "role": "QA Engineer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "High",
+        "explanation": "Regression tests are critical to validate the new signup flow before the upcoming demo, preventing release issues and blocking other work. They need to be completed soon after the backend is ready, within the next few days.",
+        "needs_review": false
+      },
+      "timestamp": "04:10",
+      "evidence": "[04:10] Daniel: Once backend is ready, I’ll add regression tests for signup.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Reach out to Charlotte",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "James",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "James Miller",
+        "email": "james.miller@example.com",
+        "role": "Product Manager",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "today",
+        "resolved_date": "2026-12-08",
+        "status": "resolved",
+        "is_eod": false,
+        "note": null
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "Critical",
+        "explanation": "The task secures legal consent wording approval, a compliance requirement that blocks the onboarding release, and the deadline is set for today, making it immediately urgent.",
+        "needs_review": false
+      },
+      "timestamp": "08:30",
+      "evidence": "[08:30] James: I’ll reach out to Charlotte today.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Obtain legal approval for consent wording",
+      "assignment_status": "unassigned",
+      "owner_name_in_transcript": null,
+      "employee": {
+        "match_status": "no_owner",
+        "full_name": null,
+        "email": null,
+        "role": null,
+        "needs_review": true,
+        "note": "No owner identified for this task."
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "Medium",
+        "explanation": "Legal consent wording is a compliance requirement that could block the onboarding release, making it high priority. No specific deadline was given, but the demo is next Wednesday, so it needs to be completed within about a week.",
+        "needs_review": false
+      },
+      "timestamp": "08:10",
+      "evidence": "[08:10] Emily: We also need legal approval for consent wording.",
+      "needs_review": true,
+      "review_reasons": [
+        "No owner identified for this task."
+      ]
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Define updated analytics event definitions",
+      "assignment_status": "tentative",
+      "owner_name_in_transcript": "Emma",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Emma Davis",
+        "email": "emma.davis@example.com",
+        "role": "Data Analyst",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Medium",
+        "explanation": "Defining analytics events supports the upcoming demo and depends on backend changes, but it does not directly affect revenue or security. No explicit deadline was provided, so the timing is estimated based on the demo next week.",
+        "needs_review": true
+      },
+      "timestamp": "07:45",
+      "evidence": "[07:20] Emma: I can define events, but need confirmation from product.\n[07:45] James: Okay, let’s tentatively assign Emma.",
+      "needs_review": true,
+      "review_reasons": [
+        "Classification needs review: Defining analytics events supports the upcoming demo and depends on backend changes, but it does not directly affect revenue or security. No explicit deadline was provided, so the timing is estimated based on the demo next week."
+      ]
+    },
+    {
+      "meeting_name": "Sprint Planning for Onboarding Improvements",
+      "task": "Draft short FAQ before release",
+      "assignment_status": "tentative",
+      "owner_name_in_transcript": "Emily",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Emily Carter",
+        "email": "emily.carter@example.com",
+        "role": "Product Designer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Medium",
+        "explanation": "The FAQ is needed to support the new onboarding flow before the demo next Wednesday, making it moderately important but not revenue- or security-critical. The implied deadline is within about a week, so it has medium urgency.",
+        "needs_review": false
+      },
+      "timestamp": "09:35",
+      "evidence": "[09:35] Emily: I can help, but only after copy is finalized.",
+      "needs_review": false,
+      "review_reasons": []
+    }
+  ],
+  "intelligence": {
+    "decisions": [
+      {
+        "description": "Remove the legacy signup flow this sprint.",
+        "timestamp": "05:00",
+        "evidence": "Decision: we will remove the legacy signup flow this sprint."
+      },
+      {
+        "description": "Tentatively assign Emma to own analytics updates.",
+        "timestamp": "07:45",
+        "evidence": "Okay, let’s tentatively assign Emma."
+      }
+    ],
+    "risks": [
+      {
+        "description": "Increased load on the new endpoint.",
+        "timestamp": "05:40",
+        "evidence": "That might increase load on the new endpoint."
+      },
+      {
+        "description": "API rate limits could affect analytics events.",
+        "timestamp": "06:05",
+        "evidence": "API rate limits could affect analytics events."
+      },
+      {
+        "description": "Too many dependencies might delay the demo.",
+        "timestamp": "10:10",
+        "evidence": "Risk: too many dependencies might delay demo."
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Frontend changes depend on copy being finalized early.",
+        "timestamp": "01:45",
+        "evidence": "Frontend changes are simple if copy is finalized early."
+      },
+      {
+        "description": "Regression tests depend on backend being ready.",
+        "timestamp": "04:10",
+        "evidence": "Once backend is ready, I’ll add regression tests for signup."
+      },
+      {
+        "description": "Mock updates depend on Oliver.",
+        "timestamp": "04:35",
+        "evidence": "Might need mock updates from Oliver."
+      },
+      {
+        "description": "Emma's event definitions depend on analytics changes.",
+        "timestamp": "06:30",
+        "evidence": "If analytics changes, I’ll need updated event definitions."
+      },
+      {
+        "description": "Emma's event definitions depend on product confirmation.",
+        "timestamp": "07:20",
+        "evidence": "I can define events, but need confirmation from product."
+      },
+      {
+        "description": "Legal approval for consent wording depends on legal team.",
+        "timestamp": "08:10",
+        "evidence": "We also need legal approval for consent wording."
+      },
+      {
+        "description": "Support needs a short FAQ before release.",
+        "timestamp": "09:00",
+        "evidence": "Support will need a short FAQ before release."
+      },
+      {
+        "description": "Emily's help with FAQ depends on copy being finalized.",
+        "timestamp": "09:35",
+        "evidence": "I can help, but only after copy is finalized."
+      }
+    ],
+    "open_questions": [
+      {
+        "description": "Who can draft the FAQ?",
+        "timestamp": "09:20",
+        "evidence": "Good point—who can draft that?"
+      }
+    ]
+  }
+}

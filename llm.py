@@ -18,7 +18,7 @@ PROVIDER = os.getenv("LLM_PROVIDER", "groq")  # "groq" or "gemini"
 
 # Check the provider's docs for current model names; these may change over time.
 MODELS = {
-    "groq": ("llama-3.3-70b-versatile", "groq"),
+    "groq": ("openai/gpt-oss-120b", "groq"),
     "gemini": ("gemini-2.5-flash", "google_genai"),
 }
 

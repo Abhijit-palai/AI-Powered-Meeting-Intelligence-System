@@ -1,0 +1,318 @@
+{
+  "source_file": "product_sync.txt",
+  "summary": {
+    "meeting_name": "CSV Export Feature Planning",
+    "participants": [
+      "Emily",
+      "Isabella",
+      "James",
+      "Oliver",
+      "William",
+      "Michael",
+      "Emma",
+      "Daniel",
+      "Henry",
+      "Sophia"
+    ],
+    "main_topics": [
+      "Customer request for CSV export",
+      "Implementation approach and timeline",
+      "Analytics and usage tracking",
+      "Security review and risk management",
+      "Rollout documentation and communication",
+      "Rate limiting considerations"
+    ],
+    "key_points": [
+      "Customers and support repeatedly request a CSV export feature.",
+      "The team will build a lightweight CSV export behind a feature flag.",
+      "Backend endpoint will be completed by the 15th; frontend work is trivial once the API exists.",
+      "Analytics events for export usage will be defined by the end of the week.",
+      "Henry will conduct an initial security review next week before full enablement.",
+      "Export rate limiting is identified as a risk and will be addressed later.",
+      "Emily will create a rollout one‑pager, with support reviewing the messaging.",
+      "A demo of the CSV export feature is scheduled for two weeks from now."
+    ],
+    "summary": "The team discussed adding a CSV export feature that customers and support have been requesting. They agreed to implement a lightweight version behind a feature flag, with the backend endpoint due by the 15th and frontend work following. Analytics tracking and a security review were assigned, and a rollout document will be prepared for support and sales. A demo is planned for two weeks out, and rate‑limiting is noted as a risk to address."
+  },
+  "action_items": [
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Create rollout one-pager for support and sales",
+      "assignment_status": "tentative",
+      "owner_name_in_transcript": "Emily",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Emily Carter",
+        "email": "emily.carter@example.com",
+        "role": "Product Designer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "next Friday",
+        "resolved_date": "2026-12-18",
+        "status": "resolved",
+        "is_eod": false,
+        "note": "'next friday' interpreted as friday of next work week."
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Low",
+        "explanation": "The rollout one‑pager is useful for support and sales but does not block the CSV export release, and its deadline is 10 days away, beyond the one‑week window for medium urgency.",
+        "needs_review": false
+      },
+      "timestamp": "04:30",
+      "evidence": "[04:10] James: Can someone own that by next Friday?\n[04:30] Emily: I can, but need confirmation from support.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Review messaging once draft is ready",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "Isabella",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Isabella Moore",
+        "email": "isabella.moore@example.com",
+        "role": "Customer Support Lead",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Low",
+        "explanation": "The messaging review supports the rollout of the CSV export feature but does not directly impact revenue, security, or block other work, and no deadline was provided, making it a medium‑priority, low‑urgency task.",
+        "needs_review": false
+      },
+      "timestamp": "05:00",
+      "evidence": "[05:00] Isabella: I’ll review messaging once draft is ready.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Define analytics events",
+      "assignment_status": "unassigned",
+      "owner_name_in_transcript": null,
+      "employee": {
+        "match_status": "no_owner",
+        "full_name": null,
+        "email": null,
+        "role": null,
+        "needs_review": true,
+        "note": "No owner identified for this task."
+      },
+      "deadline": {
+        "original_expression": "end of week",
+        "resolved_date": "2026-12-11",
+        "status": "resolved",
+        "is_eod": false,
+        "note": null
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Medium",
+        "explanation": "Defining analytics events is useful for tracking usage of the new CSV export feature but does not block the release or impact revenue, security, or compliance, so it is of medium importance. The deadline is 2026-12-11, about three days from the reference date, which falls into the medium urgency range.",
+        "needs_review": false
+      },
+      "timestamp": "05:30",
+      "evidence": "[05:30] Daniel: Analytics events should be defined by end of week.",
+      "needs_review": true,
+      "review_reasons": [
+        "No owner identified for this task."
+      ]
+    },
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Define analytics events",
+      "assignment_status": "tentative",
+      "owner_name_in_transcript": "Emma",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Emma Davis",
+        "email": "emma.davis@example.com",
+        "role": "Data Analyst",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": null,
+        "resolved_date": null,
+        "status": "unspecified",
+        "is_eod": false,
+        "note": "No deadline was mentioned."
+      },
+      "classification": {
+        "priority": "Medium",
+        "urgency": "Low",
+        "explanation": "Defining analytics events is useful for tracking usage and future decisions but does not block the CSV export release; no specific deadline was provided, so it can be addressed later.",
+        "needs_review": false
+      },
+      "timestamp": "06:00",
+      "evidence": "[06:00] Emma: I can define events if backend fields are known.",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Implement backend endpoint for CSV export",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "Oliver",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Oliver Smith",
+        "email": "oliver.smith@example.com",
+        "role": "Backend Engineer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "the 15th",
+        "resolved_date": null,
+        "status": "needs_review",
+        "is_eod": false,
+        "note": "Could not understand this deadline expression. Please review."
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "Medium",
+        "explanation": "High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear.",
+        "needs_review": true
+      },
+      "timestamp": "06:30",
+      "evidence": "[06:30] Oliver: Endpoint will be done by the 15th.",
+      "needs_review": true,
+      "review_reasons": [
+        "Deadline: Could not understand this deadline expression. Please review.",
+        "Classification needs review: High priority because it enables a customer‑requested feature, impacts revenue and blocks frontend work and the upcoming demo; urgency is estimated as Medium since the endpoint is needed before the demo in two weeks and other tasks depend on it, but the exact deadline is unclear."
+      ]
+    },
+    {
+      "meeting_name": "CSV Export Feature Planning",
+      "task": "Conduct initial security review for CSV export feature flag",
+      "assignment_status": "confirmed",
+      "owner_name_in_transcript": "Henry",
+      "employee": {
+        "match_status": "matched",
+        "full_name": "Henry Thompson",
+        "email": "henry.thompson@example.com",
+        "role": "Security Engineer",
+        "needs_review": false,
+        "note": null
+      },
+      "deadline": {
+        "original_expression": "next week",
+        "resolved_date": null,
+        "status": "needs_review",
+        "is_eod": false,
+        "note": "Deadline is too vague to convert into a date. Please review."
+      },
+      "classification": {
+        "priority": "High",
+        "urgency": "Medium",
+        "explanation": "The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date.",
+        "needs_review": true
+      },
+      "timestamp": "08:20",
+      "evidence": "[08:20] Henry: I’ll do an initial pass next week.",
+      "needs_review": true,
+      "review_reasons": [
+        "Deadline: Deadline is too vague to convert into a date. Please review.",
+        "Classification needs review: The security review is high priority because it mitigates a security risk before the CSV export feature is enabled for all users. Urgency is medium since the deadline is only described as \"next week,\" indicating a timeframe within about a week but without a precise date."
+      ]
+    }
+  ],
+  "intelligence": {
+    "decisions": [
+      {
+        "description": "Ship CSV export behind a feature flag.",
+        "timestamp": "03:15",
+        "evidence": "James: Decision: ship CSV export behind a feature flag."
+      },
+      {
+        "description": "Track export usage with analytics events.",
+        "timestamp": "02:50",
+        "evidence": "Emma: Yes, we should track export usage."
+      },
+      {
+        "description": "Define analytics events by end of week.",
+        "timestamp": "05:30",
+        "evidence": "Daniel: Analytics events should be defined by end of week."
+      },
+      {
+        "description": "Backend endpoint will be completed by the 15th.",
+        "timestamp": "06:30",
+        "evidence": "Oliver: Endpoint will be done by the 15th."
+      },
+      {
+        "description": "Henry will perform an initial security review next week.",
+        "timestamp": "08:20",
+        "evidence": "Henry: I’ll do an initial pass next week."
+      },
+      {
+        "description": "Add rate limiting as a risk.",
+        "timestamp": "09:40",
+        "evidence": "James: Add as risk for now."
+      },
+      {
+        "description": "Demo scheduled for two weeks from now.",
+        "timestamp": "10:10",
+        "evidence": "James: Demo planned in two weeks."
+      }
+    ],
+    "risks": [
+      {
+        "description": "Security review needed before enabling feature flag for all users.",
+        "timestamp": "07:00",
+        "evidence": "Henry: Security review needed before enabling flag for all users."
+      },
+      {
+        "description": "Potential need for export rate limiting.",
+        "timestamp": "09:10",
+        "evidence": "Sophia: Rate limiting might be needed."
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Frontend work depends on backend API endpoint.",
+        "timestamp": "02:00",
+        "evidence": "William: Frontend is trivial once API exists."
+      },
+      {
+        "description": "Defining analytics events depends on knowing backend fields.",
+        "timestamp": "06:00",
+        "evidence": "Emma: I can define events if backend fields are known."
+      },
+      {
+        "description": "Rollout one-pager depends on confirmation from support.",
+        "timestamp": "04:30",
+        "evidence": "Emily: I can, but need confirmation from support."
+      },
+      {
+        "description": "Messaging review depends on draft being ready.",
+        "timestamp": "05:00",
+        "evidence": "Isabella: I’ll review messaging once draft is ready."
+      }
+    ],
+    "open_questions": [
+      {
+        "description": "Who will own the rollout one-pager by next Friday?",
+        "timestamp": "04:10",
+        "evidence": "James: Can someone own that by next Friday?"
+      },
+      {
+        "description": "Whether export limits are required.",
+        "timestamp": "08:50",
+        "evidence": "William: Do we need export limits?"
+      }
+    ]
+  }
+}

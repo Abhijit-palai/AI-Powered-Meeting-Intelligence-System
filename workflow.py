@@ -1,5 +1,3 @@
-"""Runs all components in order for every meeting."""
-
 """
 workflow.py
 Runs the full pipeline for every meeting, using plain Python functions
@@ -18,7 +16,7 @@ For each meeting:
 
 All MeetingResults are combined into one ConsolidatedReport.
 
-Run from the repo root:
+Run from the repo root (saves outputs/consolidated_output.json and outputs/meeting_report.md):
     python workflow.py
     python workflow.py --date 2026-12-10 --data-dir assessment
 """
@@ -35,6 +33,7 @@ from components.employee_mapping import build_index, load_people, map_employee, 
 from components.intelligence import extract_intelligence
 from components.meeting_analysis import analyze_meeting
 from components.priority import classify_action_item
+from components.report import save_outputs
 from llm import get_model
 from schemas import (
     Classification,
@@ -220,7 +219,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Run the meeting intelligence workflow.")
     cli.add_argument("--data-dir", default="assessment", help="folder with the .txt transcripts and people.json")
     cli.add_argument("--date", default=None, help="reference date YYYY-MM-DD (default: today)")
-    cli.add_argument("--out", default="outputs/consolidated_output.json", help="where to save the JSON")
+    cli.add_argument("--out-dir", default="outputs", help="folder for the JSON files and the report")
     cli.add_argument("--pause", type=float, default=0.0, help="seconds to wait between LLM calls (rate limits)")
     args = cli.parse_args()
 
@@ -233,10 +232,9 @@ if __name__ == "__main__":
     print(f"Reference date: {ref}")
     report = process_files(files, str(data_dir / "people.json"), ref, pause_seconds=args.pause, progress=print)
 
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    json_path, report_path = save_outputs(report, args.out_dir)
 
     print(f"\nDone: {report.total_meetings} meetings, {report.total_action_items} action items, "
           f"{report.items_needing_review} need review.")
-    print(f"Saved JSON to {out_path}")
+    print(f"Saved JSON   : {json_path}")
+    print(f"Saved report : {report_path}")
